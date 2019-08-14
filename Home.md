@@ -63,32 +63,30 @@ To start release build:
 `npm start Release`
 # Staying up to date
 
-You can run `npm run sync -- --all` to grab the latest source. **It's important to note that this will overwrite your local changes, so please back up work before running this**.
-If you update brave-core refs manually (either by `git checkout xyz` or `git pull` it's important that you run `npm run sync -- --run_sync --run_hooks` in brave-browser afterwards in order to sync any dependencies that your new branch may refer to.
+- Run `npm run sync -- --all` to grab the latest source. **It's important to note that this will overwrite your local changes, so please back up work before running this**.
+- Run `npm run sync -- --all --run_hooks --run_sync` if you've updated brave-core checkout manually before the command.
+
 _See below for more advanced options for branch-switching and dependency updating._
 
 # Sync commands
 
-`npm run sync` will
+`npm run sync` will (depending on the below flags):
 - Update sub-projects (chromium, brave-core) to latest commit of a git ref (e.g. tag or branch)
 - Apply patches (only those that require re-applying)
 - Update gclient DEPS dependencies, only if a project was updated or explicitly asked to.
 - Run hooks (e.g. to perform `npm install` on child projects), only if a project was updated or explicitly asked to.
  has a number of switches which can fit different styles of source code management:
 
-These flags can be combined to fit different workflows:
-`--all` - updates both _Chromium_ and _brave-core_ to the latest remote commit on the branch specified in brave-browser/package.json (e.g. `master` or `74.0.0.103`). Will re-apply only patches that changed. Will update child dependencies **only if any project needed updating** (therefore if you previously self-updated, child dependencies will not get updated via this script.
-**Use this if you want the script to manage keeping you up to date**
+These flags can be combined to fit different workflows
 
-`[no flags]` - Will apply any patches that are out of date, e.g. after you manually switch branch in brave-core.
-
-`--brave_core_ref=[commitish]` - Updates brave-core to the specified commit, does not update chromium. Otherwise same as `--all`.
-
-`--chrome_ref=[committish]` - Updates chromium to the specified reference, does not update brave-core. Otherwise same as `--all`.
-
-`--run_sync` - Update gclient DEPS dependencies
-
-`--init` - Performs a hard reset on chromium and brave-core. Will always result in a large re-build due to all patches getting re-applied. Should only be used at the beginning of a project, or if needing to reset _all_ changes.
+| flag | Description |
+|---|---|
+|`[no flags]`|Will re-apply any patches that are out of date, e.g. after you manually switch branch in brave-core or manually change the target chromium file, and do nothing else.|
+|`--all`| updates both _Chromium_ and _brave-core_ to the latest remote commit on the branch specified in brave-browser/package.json (e.g. `master` or `74.0.0.103`). Will re-apply only patches that changed. Will update child dependencies **only if any project needed updating during this script run** <br> **Use this if you want the script to manage keeping you up to date instead of pulling or switching branch manually. **|
+|`--brave_core_ref=[commitish]`| Updates brave-core to the specified commit, does not update chromium. Otherwise same as `--all`.|
+|`--chrome_ref=[committish]`| Updates chromium to the specified reference, does not update brave-core. Otherwise same as `--all`.|
+|`--run_sync`| Update gclient DEPS dependencies|
+|`--init`| Performs a hard reset on chromium and brave-core. Will always result in a large re-build due to all patches getting re-applied. Should only be used at the beginning of a project, or if needing to reset _all_ changes. Instead use the safe `npm run sync -- --all --run_sync --run_hooks` to make sure all projects and dependencies are up to date.|
 
 ### Scenarios
 

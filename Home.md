@@ -71,10 +71,10 @@ _See below for more advanced options for branch-switching and dependency updatin
 # Sync commands
 
 `npm run sync` will (depending on the below flags):
-- 📥 Update sub-projects (chromium, brave-core) to latest commit of a git ref (e.g. tag or branch)
-- 🤕 Apply patches (only those that require re-applying)
-- 🔄 Update gclient DEPS dependencies, only if a project was updated or explicitly asked to.
-- ⏩ Run hooks (e.g. to perform `npm install` on child projects), only if a project was updated or explicitly asked to.
+1. 📥 Update sub-projects (chromium, brave-core) to latest commit of a git ref (e.g. tag or branch)
+2. 🤕 Apply patches (only those that require re-applying)
+3. 🔄 Update gclient DEPS dependencies, only if a project was updated or explicitly asked to.
+4. ⏩ Run hooks (e.g. to perform `npm install` on child projects), only if a project was updated or explicitly asked to.
  has a number of switches which can fit different styles of source code management:
 
 These flags can be combined to fit different workflows
